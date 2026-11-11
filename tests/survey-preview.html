@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>问卷流程回归夹具</title></head>
+<body><div id="app" class="max-w-3xl mx-auto p-6"></div>
+<script type="module">
+import {createApp, h} from 'vue';
+import SurveyPreview from '../src/components/questionnaire/SurveyPreview.vue';
+import '../src/style.css';
+const questionnaire = {
+  id:'fixture', title:'电访流程回归示例', surveyMode:'cati',
+  metadata:{parserMode:'heuristics',accuracyScore:null,originalFileName:'本地流程夹具',fileSize:'0',parsingDuration:'未记录',wordCount:0},
+  welcomeText:'您好，这是一个本地问卷流程测试。', endText:'感谢您的参与。',
+  createdAt:'2026-09-20',updatedAt:'2026-09-20',totalQuestions:3,
+  questions:[
+    {id:'contact',code:'C1',number:1,type:'single_choice',role:'contact',title:'您现在方便参与吗？',isRequired:true,
+     interviewerInstruction:'请记录接触结果。',options:[
+       {id:'yes',code:'1',label:'愿意'},
+       {id:'later',code:'2',label:'不方便',hasInput:true,outcome:'callback',instruction:'请记录方便回访的时间。'},
+       {id:'no',code:'3',label:'不愿意',outcome:'refusal'}]},
+    {id:'score',code:'Q1',number:2,type:'nps',title:'您有多大可能推荐？',isRequired:true,minScore:0,maxScore:10,
+     logicRules:[{targetQuestionId:'reason',condition:'includes',conditionValue:['0','1','2','3','4','5','6'],action:'show'}]},
+    {id:'reason',code:'Q2',number:3,type:'text',title:'请说明不愿推荐的原因',isRequired:true}
+  ]
+};
+createApp({render:()=>h(SurveyPreview,{questionnaire})}).mount('#app');
+</script></body></html>

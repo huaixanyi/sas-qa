@@ -1,0 +1,505 @@
+=== PAGE 1 ===
+问卷脚本说明
+分隔符
+脚本与普通文本混用时的分隔符:
+ [script] [/script] 中间的部分为脚本，该符号不能嵌套。
+ 如果脚本包含的变量 (##、%%、@@)之间没有运算关系，则可以省略[script] [/script]，
+如果脚本中有复杂的运算表达式，则需要该分隔符。
+ 例如： Q1 的标题为
+欢迎，[script]%sample.name% + ’,’ + @gender@[/script]
+或， 欢迎，%sample.name%，@gender@
+语句分隔符
+ SET 语句分隔符为 ；
+ 用于初始化表达式，运算表达式，题内控制表达式
+ 例如：Q2 的初始化表达式为
+If #Q1-1-S# = true then SET #Q2-1-S#=true ；SET #Q2-2-S#=true
+等价于 If #Q1-1-S# = true then SET #Q2-1-S#=true
+If #Q1-1-S# = true then SET #Q2-2-S#=true
+字符串符号
+ 字符串用单引号括起来 ‘ ’ 。
+ 建议所有字符串一律加单引号
+ 如果字符串不参与表达式运算，可以不加单引号；
+ 如果要表示空字符串，用’’
+ 例如：Q2 的初始化表达式为
+If #Q1-1-V# = ‘啤酒’ then SET #Q2-1-S#=true
+运算符
+（ ）
++ － * /
+
+=== PAGE 2 ===
+and or not !
+> < =
+>= <= !=
+ 运算符的大小写无关
+问卷自定义变量
+ @ @
+ 类型：字符串、数值
+ 变量的大小写无关
+样本信息对象
+ % sample.***% 或%***% *** 表示该项目的样本属性英文名，包括自定义属性。
+ 例如：%sample.name% 表示样本姓名，等价于 %name%
+ 大小写无关
+答卷对象引用
+以＃开始，以＃结束
+子问卷、问题组、问题
+ 子问卷：C(1)或 T 开始，后面接序号。
+例如：C(1)1 或 T1。出现在跳转语句时，表示执行时该子问卷下的第一个问题组的第一
+个问题。
+ 问题组：C(2)或 G 开始，后面接序号。
+例如：C(2)1 或 G1。出现在跳转语句时，表示执行时该问题组的第一个问题。
+ 问题： Q 开始，后面接序号。如 Q1，Q10
+对象属性
+-S 表示是否选中(仅用于选择类题型)
+-V 表示输入的内容或选项的答案内容组合
+-C 表示选中选项的序号组合
+-R 表示是否加亮
+-G 表示不可用
+
+=== PAGE 3 ===
+-D 表示是否不可用且不可见(仅在初始化时不可见)
+-P 不可用高亮
+-Tip 表示提示语
+-Image 表示图片 : 仅用于以下语句 SET #Q1-Image#=#Q2-Image#，用于图片对象的复
+制。
+各种题型的答卷对象含义
+问题题型 脚本语句 功能描述 读 写
+一问一答题 #Qi# 问题标题 √
+#Qi-V# 答题内容 √ √
+#Qi-D# 问题隐藏（true，false） √ √
+多问多答题 #Qi# 问题标题 √
+#Qi.I# 第 I 个子问题的标题 √
+#Qi.I-V# 第 I 个子问题的答题内容 √ √
+#Qi-V# 所 有 子 问 题 的 答 题 内 容 组 合 （ 如 2 个 子 问 题 ：
+XX$_$$_$），按子问题在问卷中的序号，从小到大。
+√
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I-R# 第 I 个子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个 子 问 题 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+单选题 #Qi# 问题标题 √
+#Qi-I# 读：第 I 个选项的标题
+写：第 I 个选项开放内容（必须是开放项）
+√ √
+#Qi-C# 答案选项的序号（如：3） √ √
+#Qi-V# 答案选项的标题（如果是非开放项）或开放内容（如
+果是开放项）
+√
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi-I-S# 第 I 个选项选中否（true,false） √ √
+#Qi-I-V# 第 I 个选项开放内容（必须是开放项） √ √
+#Qi-I-P# Red：第 I 个选项 highlight
+Disable：第 I 个选项不可用
+√ √
+#Qi-I-R# 第 I 个选项是否 highlight(true, false) √ √
+
+=== PAGE 4 ===
+#Qi-I-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi-I-D# 第 I 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+多选题
+有序多选题
+#Qi# 问题标题 √
+#Qi-I# 读：第 I 个选项的标题
+写：第 I 个选项开放内容（必须是开放项）
+√ √
+#Qi-C# 多选题答案选项的序号组合（如：5,3,7,）。如果
+是有序多选题，则此组合也是有序的。
+（最后一个逗号，可写可不写）
+√ √
+#Qi-V# 多选题答案选项的标题或开放内容的组合（如 2 个
+选项：XX$_$YY$_$）
+此组合次序和#Qi-C#是一致的
+√
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi-I-S# 第 I 个选项选中否（true,false） √ √
+#Qi-I-V# 第 I 个选项开放内容（必须是开放项） √ √
+#Qi-I-R# 第 I 个选项是否 highlight(true, false) √ √
+#Qi-I-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi-I-D# 第 I 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+单选表格题 #Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个子问题的标题 √
+#Qi-J# 第 J 个选项的标题 √
+#Qi.I-J# 读：第 I 个子问题第 J 项的开放内容（必须为开放）
+写：第 I 个子问题第 J 项的开放内容（必须为开放）
+√ √
+#Qi.I-C# 第 I 个子问题答案选项的序号（如：3） √ √
+#Qi.I-V# 第 I 个子问题的答案选项的标题或开放内容 √
+#Qi.I-J-S# 第 I 个子问题第 J 个选项选中否（true,false） √ √
+#Qi.I-J-V# 第 I 个子问题第 J 个选项开放内容（必须是开放项） √ √
+#Qi.I-R# 第 I 个子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个子问题是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+
+=== PAGE 5 ===
+#Qi-J-R# 第 J 个选项是否 highlight(true, false) √ √
+#Qi-J-G# 第 J 个选项是否 Disable (true, false) √ √
+#Qi-J-D# 第 J 个选项是否 Disable 并且隐藏不显示 (true,
+false)
+√ √
+#Qi.I-J-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi.I-J-D# 第 I 个选项是否 Disable 并且隐藏不显示 (true,
+false)
+√ √
+多选表格题 #Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个子问题的标题 √
+#Qi-J# 第 J 个选项的标题 √
+#Qi.I-J# 读：第 I 个子问题的第 J 项的开放内容（必须是开
+放项）
+写：第 I 个子问题的第 J 项的开放内容（必须是开
+放项）
+√ √
+#Qi.I-C# 第 I 个子问题答案选项的序号组合（如：3,5,7,）。 √ √
+#Qi.I-V# 第 I 个子问题答案选项的标题或开放内容的组合
+（如 2 个选项：XX$_$YY$_$）此组合次序和#Qi.I-C#
+是一致的
+√
+#Qi.I-J-S# 第 I 个子问题第 J 个选项选中否（true,false） √ √
+#Qi.I-J-V# 第 I 个子问题第 J 个选项开放内容（必须是开放项） √ √
+#Qi.I-R# 第 I 个子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个 子 问 题 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi-J-R# 第 J 个选项是否 highlight(true, false) √ √
+#Qi-J-G# 第 J 个选项是否 Disable (true, false) √ √
+#Qi-J-D# 第 J 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi.I-J-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi.I-J-D# 第 I 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+问答表格题 #Qi# 问题标题 √
+
+=== PAGE 6 ===
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个子问题的标题 √
+#Qi-J# 第 J 个选项的标题 √
+#Qi.I-J# 读：第 I 个子问题的第 J 项的答案
+写：第 I 个子问题的第 J 项的答案
+√ √
+#Qi.I-V# 第 I 个子问题的答案组合（如 2 个答案：XX$_$ $_$） √
+#Qi.I-J-V# 第 I 个子问题的第 J 项的答案 √ √
+#Qi.I-R# 第 I 个子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个子问题是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi-J-R# 第 J 个选项是否 highlight(true, false) √ √
+#Qi-J-G# 第 J 个选项是否 Disable (true, false) √ √
+#Qi-J-D# 第 J 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi.I-J-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi.I-J-D# 第 I 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+排序题 #Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个子问题的标题 √
+#Qi-J# 第 J 个选项的标题 √
+#Qi.I-C# 第 I 个子问题答案选项的序号（如：3） √ √
+#Qi.I-V# 第 I 个子问题的答案选项的标题 √
+#Qi.I-J-S# 第 I 个子问题第 J 个选项选中否（true,false） √ √
+#Qi.I-R# 第 I 个子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个子问题是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi-J-R# 第 J 个选项是否 highlight(true, false) √ √
+#Qi-J-G# 第 J 个选项是否 Disable (true, false) √ √
+
+=== PAGE 7 ===
+#Qi-J-D# 第 J 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi.I-J-G# 第 I 个选项是否 Disable (true, false) √ √
+#Qi.I-J-D# 第 I 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+混合单选题 #Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi-I# 纵轴第 I 个选项的标题 √
+#Qi--J# 横轴第 I 个选项的标题 √
+#Qi-C# 答案选项的序号，纵轴序号-横轴序号（如：1-3） √ √
+#Qi-V# 答案选项的标题（如非开放，纵轴标题-横轴标题）
+或开放内容（如开放）
+√
+#Qi-I-J-S# 纵 轴 第 I 个 选 项 和 横 抽 第 J 个 选 项 选 中 否
+（true,false）
+√ √
+#Qi-I-J-V# 纵轴第 I 个选项和横抽第 J 个选项开放内容（必须
+是开放项）
+√ √
+#Qi-I-R# 纵轴第 I 个选项是否 highlight(true, false)
+也可以写成#Qi-I-RED#
+√ √
+#Qi-I-G# 纵轴第 I 个选项是否 Disable (true, false) √ √
+#Qi-I-D# 纵 轴 第 I 个 选 项 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi--J-R# 横轴第 J 个选项是否 highlight(true, false)
+也可以写成#Qi-I-RED#
+√ √
+#Qi--J-D# 横 轴 第 J 个 选 项 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi--J-G# 横轴第 J 个选项是否 Disable (true, false) √ √
+#Qi-I-J-G# 纵轴第 I 个选项和横轴第 J 个选项是否 Disable
+(true, false)
+√ √
+#Qi-I-J-D# 纵轴第 I 个选项和横轴第 J 个选项是否 Disable 并
+且隐藏不显示(true, false)
+√ √
+混合多选题 #Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi-I# 纵轴第 I 个选项的标题 √
+#Qi--J# 横轴第 I 个选项的标题 √
+#Qi-C# 答案选项的序号组合，纵轴序号-横轴序号（如：
+X-Y,X-Y,X-Y,X-Y,）
+√ √
+#Qi-V# 答案选项的标题（如非开放，纵轴标题-横轴标题）
+或 开 放 内 容 （ 如 开 放 ） 的 组 合 （ 如 2 个 选 项 ：
+XX$_$YY$_$）。
+此组合次序和#Qi-C#是一致的
+√
+
+=== PAGE 8 ===
+#Qi-I-J-S# 纵 轴 第 I 个 选 项 和 横 抽 第 J 个 选 项 选 中 否
+（true,false）
+√ √
+#Qi-I-J-V# 纵轴第 I 个选项和横抽第 J 个选项开放内容（必须
+是开放项）
+√ √
+#Qi-I-R# 纵轴第 I 个选项是否 highlight(true, false)
+也可以写成#Qi-I-RED#
+√ √
+#Qi-I-G# 纵轴第 I 个选项是否 Disable (true, false) √ √
+#Qi-I-D# 纵 轴 第 I 个 选 项 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi--J-R# 横轴第 J 个选项是否 highlight(true, false)
+也可以写成#Qi-I-RED#
+√ √
+#Qi--J-G# 横轴第 J 个选项是否 Disable (true, false) √ √
+#Qi--J-D# 横 轴 第 J 个 选 项 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi-I-J-G# 纵轴第 I 个选项和横轴第 J 个选项是否 Disable
+(true, false)
+√ √
+#Qi-I-J-D# 纵轴第 I 个选项和横轴第 J 个选项是否 Disable 并
+且隐藏不显示 (true, false)
+√ √
+三 维 单 选 表
+格题
+#Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个分类子问题的标题 √
+#Qi..J# 第 I 个子问题的标题 √
+#Qi-K# 第 K 个选项的标题 √
+#Qi.I.J-K# 读：第 I 个分类子问题的第 J 个子问题的第 K 项的
+开放内容（必须是开放项）
+写：第 I 个分类子问题的第 J 个子问题的第 K 项的
+开放内容（必须是开放项）
+√ √
+#Qi.I.J-C# 第 I 个分类子问题的第 J 个子问题的答案选项的序
+号（如：3）
+√ √
+#Qi.I.J-K-V# 第 I 个分类子问题的第 J 个子问题的答案选项的标
+题或开放内容
+√
+#Qi.I.J-K-S# 第 I 个分类子问题的第 J 个子问题的第 K 个选项选
+中否（true,false）
+√ √
+#Qi.I.J-K-V# 第 I 个分类子问题的第 J 个子问题的第 K 个选项开
+放内容（必须是开放项）
+√ √
+#Qi.I-R# 第 I 个分类子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个分类子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个分类子问题是否 Disable 并且隐藏不显示
+(true, false)
+√ √
+
+=== PAGE 9 ===
+#Qi..J-R# 第 J 个子问题是否 highlight(true, false) √ √
+#Qi..J-G# 第 J 个子问题是否 Disable (true, false) √ √
+#Qi..J-D# 第 J 个子问题是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi-K-R# 第 K 个选项是否 highlight(true, false) √ √
+#Qi-K-G# 第 K 个选项是否 Disable (true, false) √ √
+#Qi-K-D# 第 K 个选项是否 Disable 并且隐藏不显示 (true,
+false)
+√ √
+#Qi.I.J-K-G# 第 I 个分类子问题的第 J 个子问题的第 K 个选项是
+否 Disable (true, false)
+√ √
+#Qi.I.J-K-D# 第 I 个分类子问题的第 J 个子问题的第 K 个选项是
+否 Disable 并且隐藏不显示 (true, false)
+√ √
+三 维 多 选 表
+格题
+#Qi# 问题标题 √
+#Qi-D# 问题隐藏（true，false） √ √
+#Qi.I# 第 I 个分类子问题的标题 √
+#Qi..J# 第 I 个子问题的标题 √
+#Qi-K# 第 K 个选项的标题 √
+#Qi.I.J-K# 读：第 I 个分类子问题的第 J 个子问题的第 K 项的
+开放内容（必须是开放项）
+写：第 I 个分类子问题的第 J 个子问题的第 K 项的
+开放内容（必须是开放项）
+√ √
+#Qi.I.J-C# 第 I 个分类子问题的第 J 个子问题的答案选项的序
+号组合（如：3,5,7,）。
+√ √
+#Qi.I.J-V# 第 I 个分类子问题的第 J 个子问题的答案选项的标
+题或开放内容的组合（如 2 个选项：XX$_$YY$_$）
+此组合次序和#Qi.I.J-C#是一致的
+√
+#Qi.I.J-K-S# 第 I 个分类子问题的第 J 个子问题的第 K 个选项选
+中否（true,false）
+√ √
+#Qi.I.J-K-V# 第 I 个分类子问题的第 J 个子问题的第 K 个选项开
+放内容（必须是开放项）
+√ √
+#Qi.I-R# 第 I 个分类子问题是否 highlight(true, false) √ √
+#Qi.I-G# 第 I 个分类子问题是否 Disable (true, false) √ √
+#Qi.I-D# 第 I 个分类子问题是否 Disable 并且隐藏不显示
+(true, false)
+√ √
+#Qi..J-R# 第 J 个子问题是否 highlight(true, false) √ √
+#Qi..J-G# 第 J 个子问题是否 Disable (true, false) √ √
+
+=== PAGE 10 ===
+#Qi..J-D# 第 J 个 子 问 题 是 否 Disable 并 且 隐 藏 不 显 示
+(true, false)
+√ √
+#Qi-K-R# 第 K 个选项是否 highlight(true, false) √ √
+#Qi-K-G# 第 K 个选项是否 Disable (true, false) √ √
+#Qi-K-D# 第 K 个选项是否 Disable 并且隐藏不显示(true,
+false)
+√ √
+#Qi.I.J-K-G# 第 I 个分类子问题的第 J 个子问题的第 K 个选项是
+否 Disable (true, false)
+√ √
+#Qi.I.J-K-D# 第 I 个分类子问题的第 J 个子问题的第 K 个选项是
+否 Disable 并且隐藏不显示(true, false)
+√ √
+ 所有问题的标题、选项标题、分类子问题标题、子问题标题都可以包含脚本。
+主要语句、函数
+函数和语句的关键字均不区分大小写，如下面的 Set 与 SET，SUM 与 sum 都是相同的。
+条件语句
+ If ** then ** elseif ** then ** else **
+ Elseif、else 可以省略
+赋值语句
+ SET 变量 值 等价于 SET 变量＝值
+ 值如果是字符串，必须加单引号
+ 可以独立为语句
+ 一条语句可以写多个 set，分号分隔
+跳转语句
+ goto **
+ 值是题号
+ 可以独立为语句
+循环语句
+L(I,j,k) I: 初值 J:终值 K:步长值
+ 可以使用在初始化，答案校验，运算，跳题和题内控制的脚本中。
+
+=== PAGE 11 ===
+ 举例：
+ #Q1-L(1,8,2)-S#=true
+等价于 #Q1-1-S#=true 、#Q1-3-S#=true、#Q1-5-S#=true、#Q1-7-S#=true
+这四个语句
+ 在表达式中，有 If 和 Then 两部分，
+IF Then
+#Q1-L(1,8,2)-S#=true Set #Q2-L(1,8,2)-S# true
+等价于
+IF Then
+#Q1-1-S#=true Set #Q2-1-S# true
+#Q1-3-S#=true Set #Q2-3-S# true
+#Q1-5-S#=true Set #Q2-5-S# true
+#Q1-7-S#=true Set #Q2-7-S# true
+ 如果 同一个语句中出现多个 L 函数，或者在 If Then 中都出现 L 函数，并且各 L 函数
+产生的语句数量不一致，则：
+ 如果是同在 If 语句或同在 Then 语句中出现的多个 L 函数，以产生语句最小的 L 函数
+为最终语句数。
+例如：
+IF
+#Q1-L(1,8,2)-S#=true and #Q2-L(1,9,2)-S#=true
+等价于
+IF
+#Q1-1-S#=true and #Q2-1-S#=true
+#Q1-3-S#=true and #Q2-3-S#=true
+#Q1-5-S#=true and #Q2-5-S#=true
+#Q1-7-S#=true and #Q2-7-S#=true
+#Q2-L(1,9,2)-S#=true 最后产生的#Q2-9-S#=true 被忽略。
+ 如果是 If 语句和 Then 语句中都出现 L 函数，以产生语句最小的 L 函数为最终语句数。
+例如：
+IF Then
+#Q1-L(1,8,2)-S#=true Set #Q2-L(1,19,2)-S# true
+等价于
+IF Then
+
+=== PAGE 12 ===
+#Q1-1-S#=true Set #Q2-1-S# true
+#Q1-3-S#=true Set #Q2-3-S# true
+#Q1-5-S#=true Set #Q2-5-S# true
+#Q1-7-S#=true Set #Q2-7-S# true
+#Q2-L(1,9,2)-S#=true 最后产生的#Q2-9-S#=true 被忽略。
+ 如果是 If 语句有 L 函数，Then 语句没有；则 If 语句产生多个，Then 语句重复相同
+的次数。
+如果 If 语句没有 L 函数，Then 语句有，同样的逻辑处理。
+例如：
+IF Then
+true Set #Q2-L(1,9,2)-S# true
+等价于
+IF Then
+true Set #Q2-1-S# true
+true Set #Q2-3-S# true
+true Set #Q2-5-S# true
+true Set #Q2-7-S# true
+true Set #Q2-9-S# true
+求和函数 SUM
+例如：SUM(#Q1-L(1,3,1)-V#) 等价于：sum(#Q1-1-V# , #Q1-2-V# , #Q1-3-V#)
+AND 函数 LAND
+例如：LAND(#Q1-L(1,3,1)-S# = true)
+等价于：#Q1-1-S# = true and #Q1-2-S# = true and #Q1-3-S# = true
+OR 函数 LOR
+例如：LOR(#Q1-L(1,3,1)-S#)
+等价于：#Q1-1-S# = true or #Q1-2-S# = true or #Q1-3-S# = true
+COUNT 函数
+ 返回问题答案个数
+
+=== PAGE 13 ===
+题型 参数 举例
+一问一答题，多问多答题 问题编号 Count(#Q1#)
+单选题，多选题，有序多选题 问题编号 Count(#Q2#)
+混合单选题，混合多选题 问题编号 Count(#Q3#)
+单选表格题，多选表格题，问答表格题，排序题 子问题编号 Count(#Q4.2#)
+三维单选表格题，三维多选表格题 子问题编号 Count(#Q5.2.3#)
+ 如果是多选题类型的，则为选中的选项数。如果是问答类型的，则为答案不为空的选项
+数。
+Min 函数、Max 函数
+ 返回选择类型题目的选中的选项号的最大值和最小值。
+ 适用于以下题型：
+题型 参数 举例
+单选题 问题编号 Min(#Q1#)，Max(#Q1#)。
+返回结果是相同的：如果#Q1-2-S# = true，则返
+回 2
+多选题 问题编号 Min(#Q1#)，Max(#Q1#)
+如 果 第 2 ， 第 6 项 选 中 ， 则 Min(#Q1#)=2,
+Max(#Q1#)=6
+单选表格题 子问题编号 Min(#Q1.1#)，Max(#Q1.1#)。含义类似单选题
+多选表格题 子问题编号 Min(#Q1.1#)，Max(#Q1.1#)。含义类似多选题
+三维单选表格题 子问题编号 Min(#Q1.1.1#)，Max(#Q1.1.1#)。含义类似单选题
+三维多选表格题 子问题编号 Min(#Q1.1.1#)，Max(#Q1.1.1#)。含义类似多选题
+

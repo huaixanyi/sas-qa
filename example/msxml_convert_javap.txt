@@ -1,0 +1,778 @@
+Compiled from "MsXmlConvert.java"
+public class com.nankang.cati.nutil.utility.MsXmlConvert {
+  int SurHighStart;
+
+  int SurHighEnd;
+
+  int SurLowStart;
+
+  int SurLowEnd;
+
+  int SurMask;
+
+  static char[] crt;
+
+  private static int c_EncodedCharLength;
+
+  private static java.util.regex.Pattern c_EncodeCharPattern;
+
+  private static java.util.regex.Pattern c_DecodeCharPattern;
+
+  public com.nankang.cati.nutil.utility.MsXmlConvert();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #2                  // int 55296
+         7: putfield      #3                  // Field SurHighStart:I
+        10: aload_0
+        11: ldc           #4                  // int 56319
+        13: putfield      #5                  // Field SurHighEnd:I
+        16: aload_0
+        17: ldc           #6                  // int 56320
+        19: putfield      #7                  // Field SurLowStart:I
+        22: aload_0
+        23: ldc           #8                  // int 57343
+        25: putfield      #9                  // Field SurLowEnd:I
+        28: aload_0
+        29: ldc           #10                 // int 64512
+        31: putfield      #11                 // Field SurMask:I
+        34: return
+
+  public static java.lang.String encodeName(java.lang.String) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: iconst_0
+         3: invokestatic  #12                 // Method encodeName:(Ljava/lang/String;ZZ)Ljava/lang/String;
+         6: areturn
+
+  public static java.lang.String encodeNmToken(java.lang.String) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: iconst_0
+         3: invokestatic  #12                 // Method encodeName:(Ljava/lang/String;ZZ)Ljava/lang/String;
+         6: areturn
+
+  public static java.lang.String encodeLocalName(java.lang.String) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: iconst_1
+         3: invokestatic  #12                 // Method encodeName:(Ljava/lang/String;ZZ)Ljava/lang/String;
+         6: areturn
+
+  public static java.lang.String decodeName(java.lang.String);
+    Code:
+         0: aload_0
+         1: ifnull        11
+         4: aload_0
+         5: invokevirtual #13                 // Method java/lang/String.length:()I
+         8: ifne          13
+        11: aload_0
+        12: areturn
+        13: aconst_null
+        14: astore_1
+        15: aload_0
+        16: invokevirtual #13                 // Method java/lang/String.length:()I
+        19: istore_2
+        20: iconst_0
+        21: istore_3
+        22: aload_0
+        23: bipush        95
+        25: invokevirtual #14                 // Method java/lang/String.indexOf:(I)I
+        28: istore        4
+        30: aconst_null
+        31: astore        5
+        33: iload         4
+        35: iflt          69
+        38: getstatic     #15                 // Field c_DecodeCharPattern:Ljava/util/regex/Pattern;
+        41: ifnonnull     52
+        44: ldc           #16                 // String _[Xx]([0-9a-fA-F]{4}|[0-9a-fA-F]{8})_
+        46: invokestatic  #17                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        49: putstatic     #15                 // Field c_DecodeCharPattern:Ljava/util/regex/Pattern;
+        52: getstatic     #15                 // Field c_DecodeCharPattern:Ljava/util/regex/Pattern;
+        55: aload_0
+        56: iload         4
+        58: invokevirtual #18                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+        61: invokevirtual #19                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+        64: astore        5
+        66: goto          71
+        69: aload_0
+        70: areturn
+        71: iconst_m1
+        72: istore        6
+        74: aload         5
+        76: ifnull        97
+        79: aload         5
+        81: invokevirtual #20                 // Method java/util/regex/Matcher.find:()Z
+        84: ifeq          97
+        87: aload         5
+        89: invokevirtual #21                 // Method java/util/regex/Matcher.start:()I
+        92: iload         4
+        94: iadd
+        95: istore        6
+        97: iconst_0
+        98: istore        7
+       100: iload         7
+       102: iload_2
+       103: getstatic     #22                 // Field c_EncodedCharLength:I
+       106: isub
+       107: iconst_1
+       108: iadd
+       109: if_icmpge     508
+       112: iload         7
+       114: iload         6
+       116: if_icmpne     502
+       119: aload         5
+       121: invokevirtual #20                 // Method java/util/regex/Matcher.find:()Z
+       124: ifeq          137
+       127: aload         5
+       129: invokevirtual #21                 // Method java/util/regex/Matcher.start:()I
+       132: iload         4
+       134: iadd
+       135: istore        6
+       137: aload_1
+       138: ifnonnull     153
+       141: new           #23                 // class java/lang/StringBuilder
+       144: dup
+       145: iload_2
+       146: bipush        20
+       148: iadd
+       149: invokespecial #24                 // Method java/lang/StringBuilder."<init>":(I)V
+       152: astore_1
+       153: aload_1
+       154: aload_0
+       155: iload_3
+       156: iload         7
+       158: invokevirtual #25                 // Method java/lang/StringBuilder.append:(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+       161: pop
+       162: aload_0
+       163: iload         7
+       165: bipush        6
+       167: iadd
+       168: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       171: bipush        95
+       173: if_icmpeq     421
+       176: aload_0
+       177: iload         7
+       179: iconst_2
+       180: iadd
+       181: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       184: invokestatic  #27                 // Method fromHex:(C)I
+       187: ldc           #28                 // int 268435456
+       189: imul
+       190: aload_0
+       191: iload         7
+       193: iconst_3
+       194: iadd
+       195: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       198: invokestatic  #27                 // Method fromHex:(C)I
+       201: ldc           #29                 // int 16777216
+       203: imul
+       204: iadd
+       205: aload_0
+       206: iload         7
+       208: iconst_4
+       209: iadd
+       210: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       213: invokestatic  #27                 // Method fromHex:(C)I
+       216: ldc           #30                 // int 1048576
+       218: imul
+       219: iadd
+       220: aload_0
+       221: iload         7
+       223: iconst_5
+       224: iadd
+       225: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       228: invokestatic  #27                 // Method fromHex:(C)I
+       231: ldc           #31                 // int 65536
+       233: imul
+       234: iadd
+       235: aload_0
+       236: iload         7
+       238: bipush        6
+       240: iadd
+       241: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       244: invokestatic  #27                 // Method fromHex:(C)I
+       247: sipush        4096
+       250: imul
+       251: iadd
+       252: aload_0
+       253: iload         7
+       255: bipush        7
+       257: iadd
+       258: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       261: invokestatic  #27                 // Method fromHex:(C)I
+       264: sipush        256
+       267: imul
+       268: iadd
+       269: aload_0
+       270: iload         7
+       272: bipush        8
+       274: iadd
+       275: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       278: invokestatic  #27                 // Method fromHex:(C)I
+       281: bipush        16
+       283: imul
+       284: iadd
+       285: aload_0
+       286: iload         7
+       288: bipush        9
+       290: iadd
+       291: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       294: invokestatic  #27                 // Method fromHex:(C)I
+       297: iadd
+       298: i2l
+       299: lstore        8
+       301: lload         8
+       303: ldc2_w        #32                 // long 65536l
+       306: lcmp
+       307: iflt          388
+       310: lload         8
+       312: ldc2_w        #34                 // long 1114111l
+       315: lcmp
+       316: ifgt          406
+       319: iload         7
+       321: getstatic     #22                 // Field c_EncodedCharLength:I
+       324: iadd
+       325: iconst_4
+       326: iadd
+       327: istore_3
+       328: lload         8
+       330: ldc2_w        #32                 // long 65536l
+       333: lsub
+       334: ldc2_w        #36                 // long 1024l
+       337: ldiv
+       338: ldc2_w        #38                 // long 55296l
+       341: ladd
+       342: l2i
+       343: i2c
+       344: istore        10
+       346: lload         8
+       348: iload         10
+       350: ldc           #2                  // int 55296
+       352: isub
+       353: sipush        1024
+       356: imul
+       357: i2l
+       358: lsub
+       359: ldc2_w        #32                 // long 65536l
+       362: lsub
+       363: ldc2_w        #40                 // long 56320l
+       366: ladd
+       367: l2i
+       368: i2c
+       369: istore        11
+       371: aload_1
+       372: iload         10
+       374: invokevirtual #42                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       377: pop
+       378: aload_1
+       379: iload         11
+       381: invokevirtual #42                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       384: pop
+       385: goto          406
+       388: iload         7
+       390: getstatic     #22                 // Field c_EncodedCharLength:I
+       393: iadd
+       394: iconst_4
+       395: iadd
+       396: istore_3
+       397: aload_1
+       398: lload         8
+       400: l2i
+       401: i2c
+       402: invokevirtual #42                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       405: pop
+       406: iload         7
+       408: getstatic     #22                 // Field c_EncodedCharLength:I
+       411: iconst_1
+       412: isub
+       413: iconst_4
+       414: iadd
+       415: iadd
+       416: istore        7
+       418: goto          502
+       421: iload         7
+       423: getstatic     #22                 // Field c_EncodedCharLength:I
+       426: iadd
+       427: istore_3
+       428: aload_1
+       429: aload_0
+       430: iload         7
+       432: iconst_2
+       433: iadd
+       434: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       437: invokestatic  #27                 // Method fromHex:(C)I
+       440: sipush        4096
+       443: imul
+       444: aload_0
+       445: iload         7
+       447: iconst_3
+       448: iadd
+       449: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       452: invokestatic  #27                 // Method fromHex:(C)I
+       455: sipush        256
+       458: imul
+       459: iadd
+       460: aload_0
+       461: iload         7
+       463: iconst_4
+       464: iadd
+       465: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       468: invokestatic  #27                 // Method fromHex:(C)I
+       471: bipush        16
+       473: imul
+       474: iadd
+       475: aload_0
+       476: iload         7
+       478: iconst_5
+       479: iadd
+       480: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       483: invokestatic  #27                 // Method fromHex:(C)I
+       486: iadd
+       487: i2c
+       488: invokevirtual #42                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       491: pop
+       492: iload         7
+       494: getstatic     #22                 // Field c_EncodedCharLength:I
+       497: iconst_1
+       498: isub
+       499: iadd
+       500: istore        7
+       502: iinc          7, 1
+       505: goto          100
+       508: iload_3
+       509: ifne          514
+       512: aload_0
+       513: areturn
+       514: iload_3
+       515: iload_2
+       516: if_icmpge     527
+       519: aload_1
+       520: aload_0
+       521: iload_3
+       522: iload_2
+       523: invokevirtual #25                 // Method java/lang/StringBuilder.append:(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+       526: pop
+       527: aload_1
+       528: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       531: areturn
+
+  private static java.lang.String encodeName(java.lang.String, boolean, boolean) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: aload_0
+         5: areturn
+         6: aload_0
+         7: invokevirtual #13                 // Method java/lang/String.length:()I
+        10: ifne          40
+        13: iload_1
+        14: ifne          38
+        17: new           #44                 // class java/lang/Exception
+        20: dup
+        21: ldc           #45                 // String Ƿ[%s]
+        23: iconst_1
+        24: anewarray     #46                 // class java/lang/Object
+        27: dup
+        28: iconst_0
+        29: aload_0
+        30: aastore
+        31: invokestatic  #47                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        34: invokespecial #48                 // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+        37: athrow
+        38: aload_0
+        39: areturn
+        40: aconst_null
+        41: astore_3
+        42: aload_0
+        43: invokevirtual #13                 // Method java/lang/String.length:()I
+        46: istore        4
+        48: iconst_0
+        49: istore        5
+        51: iconst_0
+        52: istore        6
+        54: invokestatic  #49                 // Method com/nankang/cati/nutil/utility/MsXmlCharType.getInstance:()Lcom/nankang/cati/nutil/utility/MsXmlCharType;
+        57: astore        7
+        59: aload_0
+        60: bipush        95
+        62: invokevirtual #14                 // Method java/lang/String.indexOf:(I)I
+        65: istore        8
+        67: aconst_null
+        68: astore        9
+        70: iload         8
+        72: iflt          103
+        75: getstatic     #50                 // Field c_EncodeCharPattern:Ljava/util/regex/Pattern;
+        78: ifnonnull     89
+        81: ldc           #51                 // String (?<=_)[Xx]([0-9a-fA-F]{4}|[0-9a-fA-F]{8})_
+        83: invokestatic  #17                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        86: putstatic     #50                 // Field c_EncodeCharPattern:Ljava/util/regex/Pattern;
+        89: getstatic     #50                 // Field c_EncodeCharPattern:Ljava/util/regex/Pattern;
+        92: aload_0
+        93: iload         8
+        95: invokevirtual #18                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+        98: invokevirtual #19                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+       101: astore        9
+       103: iconst_m1
+       104: istore        10
+       106: aload         9
+       108: ifnull        131
+       111: aload         9
+       113: invokevirtual #20                 // Method java/util/regex/Matcher.find:()Z
+       116: ifeq          131
+       119: aload         9
+       121: invokevirtual #21                 // Method java/util/regex/Matcher.start:()I
+       124: iload         8
+       126: iadd
+       127: iconst_1
+       128: isub
+       129: istore        10
+       131: iload_1
+       132: ifeq          383
+       135: aload         7
+       137: aload_0
+       138: iconst_0
+       139: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       142: invokevirtual #52                 // Method com/nankang/cati/nutil/utility/MsXmlCharType.isStartNCNameChar:(C)Z
+       145: ifne          166
+       148: iload_2
+       149: ifne          171
+       152: iload_2
+       153: ifne          166
+       156: aload_0
+       157: iconst_0
+       158: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       161: bipush        58
+       163: if_icmpne     171
+       166: iload         10
+       168: ifne          383
+       171: aload_3
+       172: ifnonnull     188
+       175: new           #23                 // class java/lang/StringBuilder
+       178: dup
+       179: iload         4
+       181: bipush        20
+       183: iadd
+       184: invokespecial #24                 // Method java/lang/StringBuilder."<init>":(I)V
+       187: astore_3
+       188: aload_3
+       189: ldc           #53                 // String _x
+       191: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       194: pop
+       195: iload         4
+       197: iconst_1
+       198: if_icmple     314
+       201: aload_0
+       202: iconst_0
+       203: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       206: ldc           #2                  // int 55296
+       208: if_icmplt     314
+       211: aload_0
+       212: iconst_0
+       213: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       216: ldc           #4                  // int 56319
+       218: if_icmpgt     314
+       221: aload_0
+       222: iconst_1
+       223: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       226: ldc           #6                  // int 56320
+       228: if_icmplt     314
+       231: aload_0
+       232: iconst_1
+       233: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       236: ldc           #8                  // int 57343
+       238: if_icmpgt     314
+       241: aload_0
+       242: iconst_0
+       243: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       246: istore        11
+       248: aload_0
+       249: iconst_1
+       250: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       253: istore        12
+       255: iload         11
+       257: ldc           #2                  // int 55296
+       259: isub
+       260: sipush        1024
+       263: imul
+       264: iload         12
+       266: ldc           #6                  // int 56320
+       268: isub
+       269: iadd
+       270: ldc           #31                 // int 65536
+       272: iadd
+       273: i2l
+       274: lstore        13
+       276: aload_3
+       277: ldc           #55                 // String %x
+       279: iconst_1
+       280: anewarray     #46                 // class java/lang/Object
+       283: dup
+       284: iconst_0
+       285: lload         13
+       287: invokestatic  #56                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       290: aastore
+       291: invokestatic  #47                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       294: bipush        8
+       296: bipush        48
+       298: invokestatic  #57                 // Method com/nankang/cati/nutil/utility/StringUtility.padLeft:(Ljava/lang/String;IC)Ljava/lang/String;
+       301: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       304: pop
+       305: iinc          6, 1
+       308: iconst_2
+       309: istore        5
+       311: goto          348
+       314: aload_3
+       315: ldc           #55                 // String %x
+       317: iconst_1
+       318: anewarray     #46                 // class java/lang/Object
+       321: dup
+       322: iconst_0
+       323: aload_0
+       324: iconst_0
+       325: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       328: invokestatic  #58                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       331: aastore
+       332: invokestatic  #47                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       335: iconst_4
+       336: bipush        48
+       338: invokestatic  #57                 // Method com/nankang/cati/nutil/utility/StringUtility.padLeft:(Ljava/lang/String;IC)Ljava/lang/String;
+       341: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       344: pop
+       345: iconst_1
+       346: istore        5
+       348: aload_3
+       349: ldc           #59                 // String _
+       351: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       354: pop
+       355: iinc          6, 1
+       358: iload         10
+       360: ifne          383
+       363: aload         9
+       365: invokevirtual #20                 // Method java/util/regex/Matcher.find:()Z
+       368: ifeq          383
+       371: aload         9
+       373: invokevirtual #21                 // Method java/util/regex/Matcher.start:()I
+       376: iload         8
+       378: iadd
+       379: iconst_1
+       380: isub
+       381: istore        10
+       383: iload         6
+       385: iload         4
+       387: if_icmpge     682
+       390: iload_2
+       391: ifeq          408
+       394: aload         7
+       396: aload_0
+       397: iload         6
+       399: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       402: invokevirtual #60                 // Method com/nankang/cati/nutil/utility/MsXmlCharType.isNCNameChar:(C)Z
+       405: ifeq          433
+       408: iload_2
+       409: ifne          426
+       412: aload         7
+       414: aload_0
+       415: iload         6
+       417: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       420: invokevirtual #61                 // Method com/nankang/cati/nutil/utility/MsXmlCharType.isNameChar:(C)Z
+       423: ifeq          433
+       426: iload         10
+       428: iload         6
+       430: if_icmpne     676
+       433: aload_3
+       434: ifnonnull     450
+       437: new           #23                 // class java/lang/StringBuilder
+       440: dup
+       441: iload         4
+       443: bipush        20
+       445: iadd
+       446: invokespecial #24                 // Method java/lang/StringBuilder."<init>":(I)V
+       449: astore_3
+       450: iload         10
+       452: iload         6
+       454: if_icmpne     477
+       457: aload         9
+       459: invokevirtual #20                 // Method java/util/regex/Matcher.find:()Z
+       462: ifeq          477
+       465: aload         9
+       467: invokevirtual #21                 // Method java/util/regex/Matcher.start:()I
+       470: iload         8
+       472: iadd
+       473: iconst_1
+       474: isub
+       475: istore        10
+       477: aload_3
+       478: aload_0
+       479: iload         5
+       481: iload         6
+       483: invokevirtual #25                 // Method java/lang/StringBuilder.append:(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+       486: pop
+       487: aload_3
+       488: ldc           #53                 // String _x
+       490: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       493: pop
+       494: iload         4
+       496: iload         6
+       498: iconst_1
+       499: iadd
+       500: if_icmple     631
+       503: aload_0
+       504: iload         6
+       506: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       509: ldc           #2                  // int 55296
+       511: if_icmplt     631
+       514: aload_0
+       515: iload         6
+       517: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       520: ldc           #4                  // int 56319
+       522: if_icmpgt     631
+       525: aload_0
+       526: iload         6
+       528: iconst_1
+       529: iadd
+       530: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       533: ldc           #6                  // int 56320
+       535: if_icmplt     631
+       538: aload_0
+       539: iload         6
+       541: iconst_1
+       542: iadd
+       543: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       546: ldc           #8                  // int 57343
+       548: if_icmpgt     631
+       551: aload_0
+       552: iload         6
+       554: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       557: istore        11
+       559: aload_0
+       560: iload         6
+       562: iconst_1
+       563: iadd
+       564: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       567: istore        12
+       569: iload         11
+       571: ldc           #2                  // int 55296
+       573: isub
+       574: sipush        1024
+       577: imul
+       578: iload         12
+       580: ldc           #6                  // int 56320
+       582: isub
+       583: iadd
+       584: ldc           #31                 // int 65536
+       586: iadd
+       587: i2l
+       588: lstore        13
+       590: aload_3
+       591: ldc           #55                 // String %x
+       593: iconst_1
+       594: anewarray     #46                 // class java/lang/Object
+       597: dup
+       598: iconst_0
+       599: lload         13
+       601: invokestatic  #56                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       604: aastore
+       605: invokestatic  #47                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       608: bipush        8
+       610: bipush        48
+       612: invokestatic  #57                 // Method com/nankang/cati/nutil/utility/StringUtility.padLeft:(Ljava/lang/String;IC)Ljava/lang/String;
+       615: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       618: pop
+       619: iload         6
+       621: iconst_2
+       622: iadd
+       623: istore        5
+       625: iinc          6, 1
+       628: goto          669
+       631: aload_3
+       632: ldc           #55                 // String %x
+       634: iconst_1
+       635: anewarray     #46                 // class java/lang/Object
+       638: dup
+       639: iconst_0
+       640: aload_0
+       641: iload         6
+       643: invokevirtual #26                 // Method java/lang/String.charAt:(I)C
+       646: invokestatic  #58                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       649: aastore
+       650: invokestatic  #47                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       653: iconst_4
+       654: bipush        48
+       656: invokestatic  #57                 // Method com/nankang/cati/nutil/utility/StringUtility.padLeft:(Ljava/lang/String;IC)Ljava/lang/String;
+       659: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       662: pop
+       663: iload         6
+       665: iconst_1
+       666: iadd
+       667: istore        5
+       669: aload_3
+       670: ldc           #59                 // String _
+       672: invokevirtual #54                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       675: pop
+       676: iinc          6, 1
+       679: goto          383
+       682: iload         5
+       684: ifne          689
+       687: aload_0
+       688: areturn
+       689: iload         5
+       691: iload         4
+       693: if_icmpge     706
+       696: aload_3
+       697: aload_0
+       698: iload         5
+       700: iload         4
+       702: invokevirtual #25                 // Method java/lang/StringBuilder.append:(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+       705: pop
+       706: aload_3
+       707: invokevirtual #43                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       710: areturn
+
+  private static int fromHex(char);
+    Code:
+         0: iload_0
+         1: bipush        57
+         3: if_icmpgt     13
+         6: iload_0
+         7: bipush        48
+         9: isub
+        10: goto          33
+        13: iload_0
+        14: bipush        70
+        16: if_icmpgt     26
+        19: iload_0
+        20: bipush        65
+        22: isub
+        23: goto          30
+        26: iload_0
+        27: bipush        97
+        29: isub
+        30: bipush        10
+        32: iadd
+        33: ireturn
+
+  static {};
+    Code:
+         0: iconst_3
+         1: newarray       char
+         3: dup
+         4: iconst_0
+         5: bipush        10
+         7: castore
+         8: dup
+         9: iconst_1
+        10: bipush        13
+        12: castore
+        13: dup
+        14: iconst_2
+        15: bipush        9
+        17: castore
+        18: putstatic     #62                 // Field crt:[C
+        21: bipush        7
+        23: putstatic     #22                 // Field c_EncodedCharLength:I
+        26: return
+}

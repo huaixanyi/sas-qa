@@ -1,0 +1,25 @@
+{
+  "minimumBlocks": 8,
+  "minimumTables": 1,
+  "programSourceContains": ["Q1=2", "AS5 自动回圈"],
+  "expectedQuestionCodes": ["Q1", "AS4", "AS5", "AS8"],
+  "expectedQuestionMap": {
+    "Q1": "single_choice",
+    "AS4": "single_choice",
+    "AS5": "multiple_choice",
+    "AS8": "single_choice"
+  },
+  "expectedRuleMap": {
+    "Q1": ["callback", "refusal"],
+    "AS5": ["loop"]
+  },
+  "expectedSur2": {
+    "visitStatus": ["callback", "refusal"],
+    "unresolvedSemantics": ["loop"]
+  },
+  "expectedUnresolvedKinds": ["loop"],
+  "expectedPaths": {
+    "Q1=2": "callback",
+    "Q1=3": "refusal"
+  }
+}

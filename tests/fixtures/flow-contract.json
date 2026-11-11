@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {"id":"age","code":"A1","number":1,"type":"number_input","title":"年龄"},
+    {"id":"buy","code":"B1","number":2,"type":"single_choice","title":"购买过吗","options":[{"id":"yes","code":"7","label":"是"},{"id":"no","code":"9","label":"否"}],"logicRules":[
+      {"targetQuestionId":"reason","action":"show","when":{"op":"all","children":[{"op":"gte","questionId":"A1","value":18},{"op":"eq","questionId":"B1","value":"7"}]}},
+      {"targetQuestionId":"SCREENOUT","action":"terminate","when":{"op":"any","children":[{"op":"lt","questionId":"age","value":18},{"op":"eq","questionId":"buy","value":"9"}]}}
+    ]},
+    {"id":"reason","number":3,"type":"text","title":"原因"},
+    {"id":"last","number":4,"type":"text","title":"建议"}
+  ],
+  "cases": [
+    {"name":"adult buyer","answers":{"age":18,"buy":"yes"},"activeIds":["age","buy","reason","last"],"outcome":null},
+    {"name":"minor","answers":{"age":17,"buy":"yes","reason":"stale"},"activeIds":["age","buy"],"outcome":"screenout"},
+    {"name":"not buyer","answers":{"age":25,"buy":"no"},"activeIds":["age","buy"],"outcome":"screenout"},
+    {"name":"unanswered age","answers":{"buy":"yes"},"activeIds":["age","buy","last"],"outcome":null},
+    {"name":"zero is answered","answers":{"age":0,"buy":"yes"},"activeIds":["age","buy"],"outcome":"screenout"}
+  ]
+}
